@@ -1,6 +1,6 @@
 {
   "name": "bridge-mcp",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "MCP server for Adobe Bridge: browse and find files, rate, label and keyword photos, edit metadata, rename in batches, export JPEGs and manage collections.",
   "type": "module",
   "main": "dist/index.js",

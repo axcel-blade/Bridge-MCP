@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+## 1.0.1 — 2026-12-29
+
 - Installers: an upgrade no longer deletes files in the install folder's `output` and `logs`.
 
 ## 1.0.0 — 2026-12-29
