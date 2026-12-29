@@ -1,0 +1,13 @@
+{
+  "mcpServers": {
+    "bridge": {
+      "command": "node",
+      "args": [
+        "/path/to/Bridge-MCP/dist/index.js"
+      ],
+      "env": {
+        "ALLOWED_PATHS": "/Users/you/Pictures"
+      }
+    }
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "servers": {
+    "bridge": {
+      "type": "stdio",
+      "command": "node",
+      "args": [
+        "C:\\path\\to\\Bridge-MCP\\dist\\index.js"
+      ],
+      "env": {
+        "ALLOWED_PATHS": "C:\\Users\\you\\Pictures"
+      }
+    }
+  }
+}
