@@ -8,7 +8,7 @@
 # Desktop, Claude Code, Cursor, Windsurf, VS Code / Insiders (Copilot), Cline, Roo Code, Gemini CLI
 # and Codex. Existing configs are merged (other servers and settings kept) after a
 # .bridge-mcp.bak backup. Also installs the script that connects Adobe Bridge, for every Bridge
-# version it finds. Re-running upgrades in place and keeps .env.
+# version it finds. Re-running upgrades in place and keeps .env, output and logs.
 #
 # Options (flags, or environment variables when piped):
 #   --version X.Y.Z     BRIDGE_MCP_VERSION               install a specific version (default: latest)
@@ -279,8 +279,8 @@ fi
 # ---------------------------------------------------------------- install / upgrade
 step "Installing to $INSTALL_DIR"
 mkdir -p "$INSTALL_DIR"
-# Replace program files; keep the user's .env, and node_modules for a fast reinstall.
-find "$INSTALL_DIR" -mindepth 1 -maxdepth 1 ! -name .env ! -name node_modules -exec rm -rf {} +
+# Replace program files; keep the user's .env, output and logs, and node_modules for a fast reinstall.
+find "$INSTALL_DIR" -mindepth 1 -maxdepth 1 ! -name .env ! -name output ! -name logs ! -name node_modules -exec rm -rf {} +
 for entry in "$SRC"/* "$SRC"/.[!.]*; do
   [[ -e "$entry" ]] || continue
   cp -R "$entry" "$INSTALL_DIR/"

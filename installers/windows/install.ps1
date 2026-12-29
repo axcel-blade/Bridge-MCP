@@ -8,7 +8,7 @@
   VS Code / Insiders (Copilot), Cline, Roo Code, Gemini CLI and Codex. Existing configs are merged
   (other servers and settings kept) after a .bridge-mcp.bak backup.
   Also installs the script that connects Adobe Bridge, for every Bridge version it finds.
-  Re-running upgrades in place and keeps .env.
+  Re-running upgrades in place and keeps .env, output and logs.
 
   irm https://axcel-blade.github.io/Bridge-MCP/install.ps1 | iex
 
@@ -381,8 +381,8 @@ try {
   # ---------------------------------------------------------------- install / upgrade
   Write-Step "Installing to $InstallDir"
   New-Item -ItemType Directory -Force $InstallDir | Out-Null
-  # Replace program files; keep the user's .env.
-  $keep = @('.env', 'node_modules')
+  # Replace program files; keep the user's .env, output and logs.
+  $keep = @('.env', 'output', 'logs', 'node_modules')
   Get-ChildItem $InstallDir -Force | Where-Object { $keep -notcontains $_.Name } | Remove-Item -Recurse -Force
   Get-ChildItem $src.FullName -Force | Copy-Item -Destination $InstallDir -Recurse -Force
 

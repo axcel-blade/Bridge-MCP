@@ -79,15 +79,18 @@ jobs:
           if (-not (Test-Path "$claude.bridge-mcp.bak")) { Write-Error 'no backup'; exit 1 }
           if (-not (Test-Path (Join-Path $dir 'bridge-scripts\bridge-mcp.jsx'))) { Write-Error 'bridge script missing'; exit 1 }
 
-      - name: Upgrade keeps .env; -NoClients leaves configs alone
+      - name: Upgrade keeps .env and output; -NoClients leaves configs alone
         shell: powershell
         run: |
           $zip = (Get-ChildItem release\bridge-mcp-*.zip).FullName
           $dir = Join-Path $env:RUNNER_TEMP 'brmcp'
           $claude = Join-Path $env:APPDATA 'Claude\claude_desktop_config.json'
           $before = Get-Content $claude -Raw
-          'BRIDGE_MCP_TIMEOUT_MS=30000 # user setting' | Set-Content (Join-Path $dir '.env')
+          'BRIDGE_TIMEOUT_MS=30000 # user setting' | Set-Content (Join-Path $dir '.env')
+          'mine' | Set-Content (Join-Path $dir 'output\mine.txt')
           .\installers\windows\install.ps1 -Archive $zip -InstallDir $dir -NoClients
+          if (-not (Test-Path (Join-Path $dir 'output\mine.txt'))) { Write-Error 'output was deleted'; exit 1 }
+          Remove-Item (Join-Path $dir 'output\mine.txt')
           if ((Get-Content (Join-Path $dir '.env') -Raw) -notmatch 'user setting') { Write-Error '.env was overwritten'; exit 1 }
           if ((Get-Content $claude -Raw) -ne $before) { Write-Error '-NoClients changed the Claude config'; exit 1 }
           node (Join-Path $dir 'scripts\smoke-install.mjs')
@@ -164,14 +167,16 @@ jobs:
           test -f "$CFG.bridge-mcp.bak"
           test -f "$DIR/bridge-scripts/bridge-mcp.jsx"
 
-      - name: Upgrade keeps .env; --no-clients leaves configs alone
+      - name: Upgrade keeps .env and output; --no-clients leaves configs alone
         run: |
           ZIP="$(ls release/bridge-mcp-*.zip)"
           DIR="$RUNNER_TEMP/brmcp"
           CFG="$HOME/Library/Application Support/Claude/claude_desktop_config.json"
           BEFORE="$(shasum "$CFG")"
-          echo 'BRIDGE_MCP_TIMEOUT_MS=30000 # user setting' > "$DIR/.env"
+          echo 'BRIDGE_TIMEOUT_MS=30000 # user setting' > "$DIR/.env"
+          echo mine > "$DIR/output/mine.txt"
           bash installers/macos/install.sh --archive "$ZIP" --dir "$DIR" --no-clients
+          rm "$DIR/output/mine.txt"
           grep -q 'user setting' "$DIR/.env"
           test "$(shasum "$CFG")" = "$BEFORE"
           node "$DIR/scripts/smoke-install.mjs"
